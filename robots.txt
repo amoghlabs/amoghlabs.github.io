@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amoghlabs.github.io/sitemap.xml
+Sitemap: https://amoghmanitripathi.vercel.app/sitemap.xml

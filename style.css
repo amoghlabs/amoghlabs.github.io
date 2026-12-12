@@ -311,3 +311,27 @@ output{font-size:1rem;color:#1a359e;display:block;margin-top:.65rem;font-weight:
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+.bad-date .tile{background:#ffebdc;color:#a13b16}
+.date-search{background:#fff1e5}
+.date-search .demo-head button{color:#943816}
+.date-status{text-align:center;margin:1rem 0 .85rem;line-height:1.25}
+#date-step{font:.87rem/1.45 var(--mono);color:#903810}
+#date-guess{font:700 clamp(1.27rem,4.4vw,1.8rem)/1.2 var(--display);letter-spacing:-.04em;margin-top:.15rem}
+.date-search .date-actions{justify-content:center;gap:.45rem;margin:0}
+.date-search .date-actions button{min-height:2.65rem;border-color:#e5c4af;flex:1 1 4.5rem;max-width:9.2rem;padding:.38rem .44rem}
+.date-search .date-actions button:disabled{cursor:default;opacity:.48}
+.date-search #exact-date{color:white;background:#161616;border-color:#161616;white-space:nowrap}
+@media(min-width:68.1rem){
+ #other-projects:not(:empty){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #other-projects .minor{gap:.9rem}
+ #other-projects .tile{height:3.1rem;width:3.1rem}
+}
+@media(min-width:56.01rem) and (max-width:68.1rem){
+ .bad-date.minor{grid-column:1/-1}
+}
+@media(max-width:26rem){
+ .date-search.demo{padding:.85rem}
+ .date-search .date-actions{gap:.28rem}
+ .date-search .date-actions button{font-size:.85rem;min-width:0;flex-basis:3.4rem;padding:.34rem .23rem}
+}

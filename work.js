@@ -64,6 +64,17 @@ const projects = [
     repo: 'Echo-Bulb'
   },
   {
+    id: 'bad-date', title: 'Bad Date', type: 'software', category: 'Worst UI Competition · IIIT Delhi',
+    summary: 'A date picker with a runaway Submit button.', icon: 'calendar',
+    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Figma Make'],
+    detail: [
+      'For IIIT Delhi’s Worst UI Competition, I used Figma Make to turn a simple calendar into a guessing game. Each answer rules out half the remaining dates.',
+      'Then I shuffled the tiles, added fake errors and made the Submit button run away. The date search below lets you try the first part.'
+    ],
+    repo: 'worst-ui-competition',
+    live: ['Figma project','https://www.figma.com/make/SqhU6Qg18rtIiukNGjxnki/Worst-UI-Competition?p=f','screen']
+  },
+  {
     id: 'voice', title: 'SpeakEasy AI', type: 'software', category: 'Prototype · StarForge Hackathon',
     summary: 'A voice-based interview coach.', icon: 'voice',
     tools: ['Voice interaction', 'AI prototyping'],
@@ -188,6 +199,52 @@ function runDemo(){
   panel.addEventListener('close',()=>clearTimeout(journey),{once:true});
 }
 
+const dateSearchMarkup = `
+  <section class="demo date-search" aria-label="Bad Date search demo">
+    <div class="demo-head"><strong>Try the date search</strong><button type="button" id="restart-date">Reset</button></div>
+    <p>Think of a date between 2000 and 2050. Is it earlier or later than my guess?</p>
+    <div class="date-status" role="status" aria-live="polite" aria-atomic="true">
+      <div id="date-step"></div>
+      <div id="date-guess"></div>
+    </div>
+    <div class="demo-control date-actions">
+      <button type="button" id="earlier">Earlier</button>
+      <button type="button" id="exact-date">That’s it</button>
+      <button type="button" id="later">Later</button>
+    </div>
+  </section>`;
+
+function runDateSearch() {
+  // Dates are integer UTC days so the range is consistent across time zones.
+  const day = 86400000;
+  const format = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const choices = $('.date-actions');
+  const earlier = element('earlier'), later = element('later'), restart = element('restart-date');
+  let low, high, guess, round;
+  function display(exact=false) {
+    guess = Math.floor((low+high)/2);
+    const done = exact || low===high;
+    element('date-step').textContent = done ? 'Your date' : 'Guess '+round;
+    element('date-guess').textContent = format.format(new Date(guess*day));
+    choices.hidden = done;
+    earlier.disabled = guess<=low;
+    later.disabled = guess>=high;
+    if (done) restart.focus({preventScroll:true});
+    else if (earlier.disabled) element('exact-date').focus({preventScroll:true});
+  }
+  function reset() {
+    low = Date.UTC(2000,0,1)/day;
+    high = Date.UTC(2050,11,31)/day;
+    round = 1;
+    display();
+  }
+  earlier.onclick = () => { high=guess-1; round++; display(); };
+  later.onclick = () => { low=guess+1; round++; display(); };
+  element('exact-date').onclick = () => display(true);
+  restart.onclick = reset;
+  reset();
+}
+
 function outbound(label,url,symbol,primary=false){
   return '<a class="button '+(primary?'primary':'outline')+'" href="'+url+'" target="_blank" rel="noopener">'+icon(symbol)+label+'</a>';
 }
@@ -198,8 +255,9 @@ function openProject(id){
   if(p.repo) links.push(outbound('View code','https://github.com/amoghlabs/'+p.repo,'github',!p.live));
   if(p.post) links.push(outbound('View post','https://www.linkedin.com/feed/update/urn:li:activity:'+p.post+'/','linkedin',!p.repo));
   element('inside').innerHTML='<div class="details"><div class="meta">'+p.category+'</div><h2 id="detailTitle">'+p.title+'<span class="blue">.</span></h2>'+
-   p.detail.map(v=>'<p>'+v+'</p>').join('')+(id==='echo'?demoMarkup:'')+'<p class="tech">'+p.tools.join(' · ')+'</p><div class="links">'+links.join('')+'</div></div>';
+   p.detail.map(v=>'<p>'+v+'</p>').join('')+(id==='echo'?demoMarkup:id==='bad-date'?dateSearchMarkup:'')+'<p class="tech">'+p.tools.join(' · ')+'</p><div class="links">'+links.join('')+'</div></div>';
   if (id==='echo') runDemo();
+  if (id==='bad-date') runDateSearch();
   panel.showModal();
   panel.scrollTop=0;
   $('.close').focus({preventScroll:true});
@@ -233,3 +291,18 @@ function refresh(){
 window.addEventListener('scroll',()=>{if(!onFrame){onFrame=true;requestAnimationFrame(refresh);}},{passive:true});
 window.addEventListener('resize',()=>{if(window.innerWidth>736)showMenu(false);refresh();});
 refresh();
+
+// A shared Bad Date link opens its demo, including from the PDF.
+function openDateLink(){
+  if (location.hash !== '#bad-date' || panel.open) return;
+  const projectButton = document.querySelector('[data-id="bad-date"]');
+  if (projectButton.closest('article').hidden) document.querySelector('[data-cat="all"]').click();
+  projectButton.focus({preventScroll:true});
+  projectButton.closest('article').scrollIntoView({block:'center',behavior:'instant'});
+  openProject('bad-date');
+}
+window.addEventListener('hashchange',openDateLink);
+panel.addEventListener('close',()=>{
+  if(location.hash==='#bad-date') history.replaceState(null,'','#projects');
+});
+openDateLink();
