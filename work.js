@@ -1,0 +1,235 @@
+const projects = [
+  {
+    id: 'ghar', title: 'Ghar Tak', type: 'games', category: 'Browser game · Google Game On',
+    summary: 'A game about the everyday harassment a college student faces on her walk home.',
+    tools: ['JavaScript', 'HTML5 Canvas', 'Web Audio'],
+    detail: [
+      'Getting home safely ends a day. The next morning, the same walk begins again. I designed Ghar Tak around that repeating journey through an Indian neighbourhood.',
+      'Players switch lanes, jump and slide to avoid obstacles. Collecting enough courage unlocks Speak Up, the action that interrupts harassment. Speaking up to all four voices and reaching home breaks the loop.',
+      'I used the Canvas API to give a three-lane street a sense of depth. Street sounds, music and Hindi dialogue change the feel of the walk as the days get harder.'
+    ],
+    repo: 'Ghar-Tak', live: ['Play game','https://ghartak-psi.vercel.app/','play'],
+    post: '7533238417057349633'
+  },
+  {
+    id: 'echo', title: 'Echo VI', type: 'hardware', category: 'Robotics · Arduino',
+    summary: 'A robot car that responds to seven clap patterns and stops when it senses an obstacle.',
+    tools: ['Arduino Uno', 'HC-SR04', 'L298N'],
+    detail: [
+      'I built Echo VI in school to control a small robot car without a phone or a remote. A sound sensor counts claps. One toggles the headlight, two drive the car forward and three stop it.',
+      'The ultrasonic sensor checks the path ahead every 100 milliseconds. If it detects an obstacle closer than 15 cm, the controller stops the motors.'
+    ],
+    repo: 'Arduino-Obstacle-Avoiding-Car'
+  },
+  {
+    id: 'karigari', title: 'Karigari', type: 'software', category: 'AI marketplace · Smart India Hackathon',
+    summary: 'An artisan can turn a photo and a voice note in their own language into a product listing.',
+    tools: ['TypeScript', 'Convex', 'Razorpay'],
+    detail: [
+      'For the internal round of Smart India Hackathon, our team asked how an artisan could sell online without having to write product descriptions in English.',
+      'The prototype uses a photo to identify product details. A recording of the maker describing their work becomes a translated listing. The app suggests a category and explains the price it recommends.',
+      'Buyers can also learn who made each piece and how the craft developed.'
+    ],
+    repo: 'Karigari', live: ['View demo', 'https://karigari.freebuff.app/', 'screen']
+  },
+  {
+    id: 'nexus', title: 'NexusPlan', type: 'software', category: 'AI agent · Team Neural Nexus',
+    summary: 'An event planning agent that adjusts catering and budgets as RSVPs change.',
+    tools: ['Next.js', 'Python', 'FastAPI', 'Groq'],
+    detail: [
+      'Our team built NexusPlan to handle what happens after the invitations go out. It checks attendance against the event rules, revises the catering order, drafts a vendor update and verifies the changes.',
+      'In our sample event, 96 of 150 invited guests confirmed. The agent proposed 105 meals at ₹300 each. The projected bill dropped from ₹45,000 to ₹31,500, a difference of ₹13,500 in the demo.',
+      'The sandbox keeps emails as drafts. A log records each change so the organiser can review it.'
+    ],
+    repo: 'nexusplan', post: '7507501610005311490'
+  },
+  {
+    id: 'mark', title: 'Mark 1', type: 'software', category: 'Android · Study Jams',
+    summary: 'My first Android app, a short interactive quiz built in Kotlin.',
+    tools: ['Kotlin', 'Android Studio'],
+    detail: [
+      'I built Mark 1 during Android Study Jams 2026 with GDG OnCampus JSS Noida. The goal was small enough to finish and try on a real phone.',
+      'Building a quiz gave me a way to learn how an Android project fits together, from writing Kotlin to running the app and testing the interaction on a device.'
+    ],
+    repo: 'Mark1-Android-Quiz', post: '7512582264367570944'
+  },
+  {
+    id: 'bulb', title: 'Echo Bulb', type: 'hardware', category: 'Home automation · Arduino',
+    summary: 'An Arduino light that switches on and off with a clap.',
+    tools: ['Arduino Uno', 'Sound sensing', 'Home automation'],
+    detail: [
+      'I built Echo Bulb to turn a light on and off with a clap. A sound sensor picks up the clap and an Arduino switches the light.',
+      'It’s a simple way to control a light from across the room without reaching for a switch or opening an app.'
+    ],
+    repo: 'Echo-Bulb'
+  },
+  {
+    id: 'voice', title: 'SpeakEasy AI', type: 'software', category: 'Prototype · StarForge Hackathon',
+    summary: 'A voice-based interview coach.', icon: 'voice',
+    tools: ['Voice interaction', 'AI prototyping'],
+    detail: ['At my first hackathon, two weeks into college, my team made a demo for practising interviews out loud. It gave the user a chance to speak to an AI interviewer and rehearse an answer in real time.', 'We focused the prototype on the conversation itself. It was my first experience building an AI project with a team on a deadline.'],
+    post: '7495932226350751744'
+  },
+  {
+    id: 'hotel', title: 'Hotel Management System', type: 'software', category: 'Database project · Python',
+    summary: 'Room allocation, occupancy and billing in one console.', icon: 'database',
+    tools: ['Python', 'MySQL', 'mysql-connector-python'],
+    detail: ['This menu-driven Python application uses a MySQL database to keep room availability and customer records in sync.', 'Staff can assign rooms, update guest details, check occupancy and calculate bills with GST and service charges.'],
+    repo: 'Python-Hotel-Management-System'
+  }
+];
+
+const $ = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const icon = name => '<svg aria-hidden="true" class="ic"><use href="#'+name+'"/></svg>';
+const plus = '<span aria-hidden="true" class="plus">'+icon('add')+'</span>';
+const element = id => document.getElementById(id);
+const button = item => '<h3><button type="button" aria-haspopup="dialog" data-id="'+item.id+'">'+item.title+'</button></h3>';
+
+for (const p of projects) {
+  const card=document.createElement('article');
+  card.className=(p.icon?'minor ':'project ')+p.id;
+  card.dataset.type=p.type;
+  if (p.icon) {
+    card.innerHTML='<span class="tile">'+icon(p.icon)+'</span><div>'+button(p)+'<p>'+p.summary+'</p></div>'+plus;
+    element('other-projects').append(card);
+  } else {
+    card.innerHTML='<div class="art" aria-hidden="true"><div class="cover"></div></div><div class="project-body"><div class="p-title">'+button(p)+plus+'</div><p>'+p.summary+'</p><div class="meta">'+p.tools.join(' · ')+'</div></div>';
+    element('grid').append(card);
+  }
+}
+
+const filters=all('.filters button');
+const cards=all('#projects article[data-type]');
+for(const filter of filters){
+  filter.addEventListener('click',()=>{
+    const selected=filter.dataset.cat;
+    filters.forEach(b=>b.setAttribute('aria-pressed', String(b===filter)));
+    let count=0;
+    for(const card of cards){
+      card.hidden=selected!=='all' && card.dataset.type!==selected;
+      if(!card.hidden) count++;
+    }
+    element('other-projects').hidden=!$('#other-projects article:not([hidden])');
+    element('result-count').textContent=count+' project'+(count===1?'':'s')+' shown';
+  });
+}
+
+// Illustrate the two physical states without assuming a calibrated threshold.
+const soilUI=$('.soil-ui');
+function showMotorState(){
+  const watering=element('dry').checked;
+  $('.motor').classList.toggle('watering',watering);
+  element('motor-state').textContent=watering?'Motor on · Water flowing':'Motor off · No water flow';
+}
+soilUI.addEventListener('change',showMotorState);
+window.addEventListener('pageshow',showMotorState);
+showMotorState();
+soilUI.hidden=false;
+
+const panel=element('detail');
+const demoMarkup=`
+ <section class="demo" aria-label="Echo VI simulation">
+  <div class="demo-head"><strong>Try the controls</strong><button type="button" id="reset">Reset</button></div>
+  <p>This simulation uses buttons in place of the sound sensor.</p>
+  <div class="track" aria-hidden="true">
+   <svg id="car" viewBox="0 0 68 38">
+    <path id="lamp" fill="#f5be15" d="M62 18 77 9v18l-15-5Z"/>
+    <path fill="currentColor" d="M2 21q0-5 4-5h49l8 4v10H2Z"/>
+    <path d="M10 18v-7h27v7M15 11V6h8v5m18 5q1-19 10-8" fill="none" stroke="#12141c" stroke-width="3"/>
+    <rect x="47" y="6" width="10" height="9" rx="2" fill="#727c96"/><path d="M58 6v9" stroke="#12141c" stroke-width="3"/>
+    <circle cx="14" cy="29" r="9" fill="#111527"/><circle cx="50" cy="29" r="9" fill="#111527"/>
+    <circle cx="14" cy="29" r="3" fill="white"/><circle cx="50" cy="29" r="3" fill="white"/>
+   </svg>
+  </div>
+  <div class="demo-control">
+   <button type="button" id="light" aria-pressed="false">1 clap</button>
+   <button type="button" id="drive">2 claps</button>
+   <button type="button" id="stop">3 claps</button>
+   <button type="button" id="obstacle" aria-pressed="false">Add obstacle</button>
+  </div>
+  <output id="feedback" aria-live="polite">Car stopped. Try two claps to start.</output>
+ </section>`;
+function runDemo(){
+  const car=element('car'),track=$('.track'),status=element('feedback'),block=element('obstacle'),lamp=element('light');
+  let mode='stopped',reached=false,journey;
+  const clear=()=>{clearTimeout(journey);car.style.transition='none';car.classList.remove('moving');car.style.left='0';void car.offsetWidth;car.style.removeProperty('left');car.style.removeProperty('transition');};
+  const drive=()=>{
+    clear();
+    const blocked=track.classList.contains('blocked');
+    mode='moving';
+    status.textContent='Two claps. Driving forward.';
+    car.classList.add('moving');
+    journey=setTimeout(()=>{
+      mode='stopped';reached=blocked;
+      status.textContent=blocked?'Object at 12 cm. Motors stopped automatically.':'Test run complete. Add an obstacle and try again.';
+    },660);
+  };
+  const stop=()=>{
+    const offset=car.offsetLeft;
+    clearTimeout(journey);mode='stopped';
+    car.style.transition='none';car.classList.remove('moving');car.style.left=offset+'px';void car.offsetWidth;car.style.removeProperty('transition');
+    status.textContent='Three claps. Motors stopped.';
+  };
+  lamp.onclick=()=>{const active=car.classList.toggle('lit');lamp.setAttribute('aria-pressed',String(active));status.textContent=active?'One clap. Headlight on.':'One clap. Headlight off.';};
+  block.onclick=()=>{
+    const blocked=track.classList.toggle('blocked');
+    block.textContent=blocked?'Remove obstacle':'Add obstacle';
+    block.setAttribute('aria-pressed',String(blocked));
+    if(mode==='moving') drive();
+    else {clear();reached=false;status.textContent=blocked?'Obstacle on the track. Try two claps.':'Path clear. Try two claps.';}
+  };
+  element('drive').onclick=()=>{if(reached){status.textContent='Still blocked at 12 cm. Remove the obstacle first.';return;}drive();};
+  element('stop').onclick=stop;
+  element('reset').onclick=()=>{
+    clear();mode='stopped';reached=false;car.classList.remove('lit');track.classList.remove('blocked');
+    block.setAttribute('aria-pressed','false');lamp.setAttribute('aria-pressed','false');block.textContent='Add obstacle';status.textContent='Car stopped. Try two claps to start.';
+  };
+  panel.addEventListener('close',()=>clearTimeout(journey),{once:true});
+}
+
+function outbound(label,url,symbol,primary=false){
+  return '<a class="button '+(primary?'primary':'outline')+'" href="'+url+'" target="_blank" rel="noopener">'+icon(symbol)+label+'</a>';
+}
+function openProject(id){
+  const p=projects.find(v=>v.id===id);
+  const links=[];
+  if(p.live) links.push(outbound(...p.live,true));
+  if(p.repo) links.push(outbound('View code','https://github.com/amoghlabs/'+p.repo,'github',!p.live));
+  if(p.post) links.push(outbound('View post','https://www.linkedin.com/feed/update/urn:li:activity:'+p.post+'/','linkedin',!p.repo));
+  element('inside').innerHTML='<div class="details"><div class="meta">'+p.category+'</div><h2 id="detailTitle">'+p.title+'<span class="blue">.</span></h2>'+
+   p.detail.map(v=>'<p>'+v+'</p>').join('')+(id==='echo'?demoMarkup:'')+'<p class="tech">'+p.tools.join(' · ')+'</p><div class="links">'+links.join('')+'</div></div>';
+  if (id==='echo') runDemo();
+  panel.showModal();
+  panel.scrollTop=0;
+  $('.close').focus({preventScroll:true});
+}
+element('bot').onclick=()=>openProject('echo');
+all('button[data-id]').forEach(b=>b.onclick=()=>openProject(b.dataset.id));
+$('.close').onclick=()=>panel.close();
+panel.onclick=e=>{if(e.target===panel)panel.close();};
+
+const toggle=$('.menu-toggle'),menu=element('menu'),header=$('.mast');
+function showMenu(on){
+  menu.classList.toggle('show',on);
+  toggle.setAttribute('aria-expanded', String(on));
+  toggle.setAttribute('aria-label', on?'Close navigation':'Open navigation');
+}
+toggle.onclick=()=>showMenu(!menu.classList.contains('show'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-toggle'))showMenu(false);});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.classList.contains('show')) {showMenu(false);toggle.focus();}
+});
+document.addEventListener('focusin',e=>{if(!header.contains(e.target))showMenu(false);});
+const navLinks=all('nav a');
+const parts=navLinks.map(a=>$(a.hash));
+let onFrame=false;
+function refresh(){
+  let current=parts.findLastIndex(el=>el.getBoundingClientRect().top<=header.offsetHeight+Math.max(45,window.innerHeight*0.14));
+  if (window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)current=parts.length-1;
+  navLinks.forEach((l,i)=>{if(i===Math.max(current,0)) l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');});
+  onFrame=false;
+}
+window.addEventListener('scroll',()=>{if(!onFrame){onFrame=true;requestAnimationFrame(refresh);}},{passive:true});
+window.addEventListener('resize',()=>{if(window.innerWidth>736)showMenu(false);refresh();});
+refresh();
