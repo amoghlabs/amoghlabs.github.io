@@ -7,14 +7,14 @@ I’m a computer science student at JSS University, Noida. I build games, AI too
 ## Try the projects
 
 - [Automated irrigation](https://amoghmanitripathi.vercel.app/#irrigation) — Switch between dry and moist soil to see when the Arduino turns the pump on. I built the original system at 14.
+- [Karigari](https://amoghmanitripathi.vercel.app/#karigari) — Our Smart India Hackathon prototype turns an artisan’s photo and voice note into a translated product listing and explains a suggested price. [Live demo](https://karigari.freebuff.app/) · [View the code](https://github.com/amoghlabs/Karigari)
 - [Echo VI](https://amoghmanitripathi.vercel.app/#projects) — Open the robot car and try the clap controls. Two claps start the car, three stop it, and an obstacle makes it brake.
-- [Bad Date](https://bad-date-plum.vercel.app/) — Can you pick a date and catch the runaway Submit button? I built this for IIIT Delhi’s Worst UI Competition. [Quick preview](https://amoghmanitripathi.vercel.app/#bad-date) · [View the code](https://github.com/amoghlabs/worst-ui-competition)
 
 ## Explore the code
 
 - [Ghar Tak](https://github.com/amoghlabs/Ghar-Tak) — A browser game about a student’s walk home, with Hindi dialogue and an interactive street scene.
-- [Karigari](https://github.com/amoghlabs/Karigari) — Our Smart India Hackathon prototype creates product listings from artisans’ photos and voice notes.
 - [NexusPlan](https://github.com/amoghlabs/nexusplan) — Our team’s event planning agent adjusts catering as attendance changes.
+- [Bad Date](https://github.com/amoghlabs/worst-ui-competition) — A playful date picker for IIIT Delhi’s Worst UI Competition. [Demo](https://bad-date-plum.vercel.app/) · [Quick preview](https://amoghmanitripathi.vercel.app/#bad-date)
 
 ## Run locally
 

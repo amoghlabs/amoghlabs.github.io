@@ -23,14 +23,14 @@ const projects = [
   },
   {
     id: 'karigari', title: 'Karigari', type: 'software', category: 'AI marketplace · Smart India Hackathon',
-    summary: 'An artisan can turn a photo and a voice note in their own language into a product listing.',
+    featured: true,
     tools: ['TypeScript', 'Convex', 'Razorpay'],
     detail: [
-      'For the internal round of Smart India Hackathon, our team asked how an artisan could sell online without having to write product descriptions in English.',
-      'The prototype uses a photo to identify product details. A recording of the maker describing their work becomes a translated listing. The app suggests a category and explains the price it recommends.',
-      'Buyers can also learn who made each piece and how the craft developed.'
+      'For our internal round of Smart India Hackathon, we built Karigari for artisans who want to sell online in their own language.',
+      'The maker takes a photo and records a voice note about the piece. Karigari uses both to write and translate a description, choose a category and suggest a price with an explanation.',
+      'Open a product in the market to see the piece and meet its maker, or choose “Sell with AI” to explore the listing process.'
     ],
-    repo: 'Karigari', live: ['View demo', 'https://karigari.freebuff.app/', 'screen']
+    repo: 'Karigari', live: ['Try live demo', document.getElementById('karigari-live').href, 'screen']
   },
   {
     id: 'nexus', title: 'NexusPlan', type: 'software', category: 'AI agent · Team Neural Nexus',
@@ -64,18 +64,6 @@ const projects = [
     repo: 'Echo-Bulb'
   },
   {
-    id: 'bad-date', title: 'Bad Date', type: 'software', category: 'Worst UI Competition · IIIT Delhi',
-    featured: true,
-    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Figma Make'],
-    detail: [
-      'For IIIT Delhi’s Worst UI Competition, I used Figma Make to turn a date picker into a guessing game. Answer “earlier” or “later” and each guess halves the search range.',
-      'Try the guessing game below. The full demo adds shuffling tiles, Roman numerals and a Submit button that runs away.'
-    ],
-    repo: 'worst-ui-competition',
-    live: ['Try Live Demo',document.getElementById('date-live').href,'play'],
-    design: ['Figma design','https://www.figma.com/make/SqhU6Qg18rtIiukNGjxnki/Worst-UI-Competition?p=f','screen']
-  },
-  {
     id: 'voice', title: 'SpeakEasy AI', type: 'software', category: 'Prototype · StarForge Hackathon',
     summary: 'A voice-based interview coach.', icon: 'voice',
     tools: ['Voice interaction', 'AI prototyping'],
@@ -88,6 +76,18 @@ const projects = [
     tools: ['Python', 'MySQL', 'mysql-connector-python'],
     detail: ['This menu-driven Python application uses a MySQL database to keep room availability and customer records in sync.', 'Staff can assign rooms, update guest details, check occupancy and calculate bills with GST and service charges.'],
     repo: 'Python-Hotel-Management-System'
+  },
+  {
+    id: 'bad-date', title: 'Bad Date', type: 'software', category: 'Worst UI Competition · IIIT Delhi',
+    summary: 'A date picker with a runaway Submit button.', icon: 'calendar',
+    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Figma Make'],
+    detail: [
+      'For IIIT Delhi’s Worst UI Competition, I used Figma Make to turn a date picker into a guessing game. Answer “earlier” or “later” and each guess halves the search range.',
+      'Try the guessing game below. The full demo adds shuffling tiles, Roman numerals and a Submit button that runs away.'
+    ],
+    repo: 'worst-ui-competition',
+    live: ['Try Live Demo','https://bad-date-plum.vercel.app/','play'],
+    design: ['Figma design','https://www.figma.com/make/SqhU6Qg18rtIiukNGjxnki/Worst-UI-Competition?p=f','screen']
   }
 ];
 
@@ -107,12 +107,13 @@ for (const p of projects) {
   const card=document.createElement('article');
   card.className=(p.icon?'minor ':'project ')+p.id;
   card.dataset.type=p.type;
+  if(p.id==='bad-date') card.id='bad-date-project';
   if (p.icon) {
     card.innerHTML='<span class="tile">'+icon(p.icon)+'</span><div>'+button(p)+'<p>'+p.summary+'</p></div>'+plus;
     element('other-projects').append(card);
   } else {
     card.innerHTML='<div class="art" aria-hidden="true"><div class="cover"></div></div><div class="project-body"><div class="p-title">'+button(p)+plus+'</div><p>'+p.summary+'</p><div class="meta">'+p.tools.join(' · ')+'</div></div>';
-    element('grid').append(card);
+    element('grid').insertBefore(card,element('other-projects'));
   }
 }
 
@@ -302,26 +303,22 @@ window.addEventListener('scroll',()=>{if(!onFrame){onFrame=true;requestAnimation
 window.addEventListener('resize',()=>{if(window.innerWidth>736)showMenu(false);refresh();});
 refresh();
 
-// A shared Bad Date link opens its demo, including from the PDF.
-function revealDateCard(){
-  const button = document.querySelector('[data-id="bad-date"]');
-  if (button.closest('article').hidden) document.querySelector('[data-cat="all"]').click();
-  return button;
-}
-function openDateLink(){
-  if (location.hash === '#bad-date-project') {
-    const card = revealDateCard().closest('article');
-    card.scrollIntoView({block:'start',behavior:'instant'});
-    return;
+// Shared project links still work when a different filter is active.
+function followProjectLink(){
+  const target=location.hash;
+  if (!['#karigari','#bad-date','#bad-date-project','#irrigation'].includes(target)) return;
+  const preview=target==='#bad-date';
+  const card=element(preview?'bad-date-project':target.slice(1));
+  if (card.hidden) document.querySelector('[data-cat="all"]').click();
+  if(!preview && panel.open) panel.close();
+  card.scrollIntoView({block:target.startsWith('#bad-date')?'center':'start',behavior:'instant'});
+  if (preview && !panel.open) {
+    card.querySelector('button').focus({preventScroll:true});
+    openProject('bad-date');
   }
-  if (location.hash !== '#bad-date' || panel.open) return;
-  const projectButton = revealDateCard();
-  projectButton.focus({preventScroll:true});
-  projectButton.closest('article').scrollIntoView({block:'center',behavior:'instant'});
-  openProject('bad-date');
 }
-window.addEventListener('hashchange',openDateLink);
+window.addEventListener('hashchange',followProjectLink);
 panel.addEventListener('close',()=>{
   if(location.hash==='#bad-date') history.replaceState(null,'','#projects');
 });
-openDateLink();
+followProjectLink();

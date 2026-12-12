@@ -64,8 +64,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/woff" href="assets/SpaceGrotesk_700Bold.woff" crossorigin>
   <link rel="preload" as="image" href="assets/amogh.png">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="work.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="work.js?v=6" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -81,6 +81,7 @@
   <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1M9 21h6"/></symbol>
   <symbol id="voice" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></symbol>
   <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.4" ry="3.2"/><path d="M3.6 5v14c0 4.3 16.8 4.3 16.8 0V5M3.6 12c0 4.3 16.8 4.3 16.8 0"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M10.2 14a1.9 1.9 0 1 1 3 1.5L12 16.4m0 2h.01"/></symbol>
   <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 4.6-3.1 8-6 8s-6-3.4-6-8Zm0 2H2v2c0 2.8 2 5 5.4 5.2M18 5h4v2c0 2.8-2 5-5.4 5.2M12 16v5m-4 0h8"/></symbol>
  </defs>
 </svg>
@@ -200,74 +201,24 @@
     </fieldset>
    </div>
   </article>
-  <article id="bad-date-project" data-type="software" aria-labelledby="date-title">
-   <a class="date-art" href="https://bad-date-plum.vercel.app/" target="_blank" rel="noopener" aria-label="Play Bad Date in a new tab" tabindex="-1">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" aria-hidden="true">
-      <defs>
-        <pattern id="papergrid" width="29" height="29" patternUnits="userSpaceOnUse">
-          <path d="M0 29V0H29" fill="none" stroke="#e7a97e" stroke-width="1.5"/>
-        </pattern>
-      </defs>
-      <rect width="600" height="400" fill="#ffcfad"/>
-      <rect width="600" height="400" fill="url(#papergrid)"/>
-      <g stroke="#29251f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M46 285C7 246 40 205 73 229C102 250 68 276 59 247C43 199 114 170 137 158M361 133C447 117 531 144 526 191C523 221 490 218 497 195C505 171 564 194 555 240" fill="none" stroke-width="3.5" stroke-dasharray="7 10"/>
-        <path d="M49 69Q50 92 72 93Q49 95 49 118Q48 95 26 93Q48 92 49 69Z" fill="#fffef7" stroke-width="4"/>
-        <path d="M539 64v34m-17-17h34m-29-12 24 24m0-24-24 24M116 318v34m-17-17h34m-29-12 24 24m0-24-24 24" fill="none"/>
-        <g transform="rotate(-10 236 186)">
-          <rect x="109" y="79" width="270" height="220" rx="22" fill="#29251f"/>
-          <rect x="100" y="68" width="270" height="221" rx="22" fill="#f2e5cb"/>
-          <rect x="100" y="61" width="270" height="217" rx="22" fill="#fffef7"/>
-          <path d="M100 122V83q0-22 22-22h226q22 0 22 22v39Z" fill="#6633df"/>
-          <g fill="#d6fa43">
-            <rect x="143" y="38" width="24" height="57" rx="12"/>
-            <rect x="223" y="38" width="24" height="57" rx="12"/>
-            <rect x="303" y="38" width="24" height="57" rx="12"/>
-          </g>
-          <g fill="white" stroke-width="4.5">
-            <ellipse cx="203" cy="178" rx="26" ry="33"/>
-            <ellipse cx="268" cy="178" rx="26" ry="33"/>
-          </g>
-          <g fill="#29251f" stroke="none">
-            <ellipse cx="214" cy="185" rx="13" ry="20"/>
-            <ellipse cx="279" cy="185" rx="13" ry="20"/>
-          </g>
-          <g fill="#ff9965" stroke="none">
-            <ellipse cx="164" cy="211" rx="17" ry="7"/>
-            <ellipse cx="305" cy="211" rx="17" ry="7"/>
-          </g>
-          <path d="M205 233Q230 251 263 225M257 221l13 9" fill="none" stroke-width="5.5"/>
-        </g>
-        <g transform="rotate(13 435 101)">
-          <path d="m435 28 15 23 24-14 2 28 28 1-13 25 24 14-24 14 13 25-28 1-2 27-24-13-15 23-15-23-24 13-2-27-28-1 13-25-24-14 24-14-13-25 28-1 2-28 24 14Z" fill="#d6fa43" stroke-width="4"/>
-          <path d="M417 91c0-25 41-25 37-1-2 13-19 12-19 25" fill="none" stroke-width="11"/>
-          <circle cx="435" cy="133" r="7" fill="#29251f" stroke="none"/>
-        </g>
-        <g transform="rotate(7 392 282)">
-          <path d="M195 339h62m-86 18h113m-61 18h86" fill="none" stroke-width="5"/>
-          <rect x="280" y="243" width="244" height="91" rx="20" fill="#29251f"/>
-          <rect x="272" y="234" width="244" height="91" rx="20" fill="#6633df"/>
-          <text x="394" y="295" text-anchor="middle" fill="#fff" stroke="none" font-family="Arial, sans-serif" font-size="46" font-weight="bold" letter-spacing="-1.5">Submit</text>
-        </g>
-        <path d="M478 304l75 31-33 9 20 32-17 10-20-34-19 24Z" fill="#29251f" stroke-width="5"/>
-        <path d="M473 298l75 31-33 9 20 32-17 10-20-34-19 24Z" fill="#fffef7" stroke-width="4.5"/>
-        <path d="M539 274l19-7m-16 22 23 3m-37-33 10-16" fill="none"/>
-      </g>
-    </svg>
+  <article id="karigari" class="karigari" data-type="software" aria-labelledby="karigari-title">
+   <a class="art karigari-art" href="https://karigari.freebuff.app/" target="_blank" rel="noopener" aria-label="Explore Karigari’s artisan marketplace in a new tab" tabindex="-1">
+    <span class="cover" aria-hidden="true"></span>
    </a>
-   <div class="date-copy">
-    <div class="built-at">Worst UI Competition <span aria-hidden="true">/</span> IIIT Delhi</div>
-    <h3 id="date-title">Bad Date</h3>
-    <p>I built a date picker that uses binary search to find your day among 18,628 dates. The hard part comes next. Type the date in Roman numerals, wait out the fake errors and catch the runaway Submit button.</p>
-    <div class="meta">React · TypeScript · Vite · Tailwind CSS · Figma Make</div>
-    <div class="date-links">
-     <a id="date-live" class="button primary" href="https://bad-date-plum.vercel.app/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#play"/></svg>Try Live Demo</a>
-     <button class="button outline" type="button" data-id="bad-date" aria-haspopup="dialog" hidden>Project details<svg class="ic" aria-hidden="true"><use href="#add"/></svg></button>
+   <div class="karigari-copy">
+    <div class="built-at">Smart India Hackathon <span aria-hidden="true">/</span> AI marketplace</div>
+    <h3 id="karigari-title">Karigari</h3>
+    <p>A potter can photograph a vase and describe it in Hindi. Our prototype turns that photo and voice note into a translated product listing, suggests a price and explains why.</p>
+    <div class="meta">TypeScript · Convex · Razorpay</div>
+    <div class="karigari-links">
+     <a id="karigari-live" class="button primary" href="https://karigari.freebuff.app/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#screen"/></svg>Try live demo</a>
+     <button class="button outline" type="button" data-id="karigari" aria-haspopup="dialog" hidden>Project details<svg class="ic" aria-hidden="true"><use href="#add"/></svg></button>
     </div>
    </div>
   </article>
-  <div id="grid"></div>
-  <div id="other-projects"></div>
+  <div id="grid">
+   <div id="other-projects"></div>
+  </div>
   <p class="art-credit">Project covers are illustrations.</p>
   <noscript><p>Explore <a href="https://github.com/amoghlabs?tab=repositories">my projects on GitHub</a> or <a href="Amogh_Tripathi_Portfolio.pdf">read the PDF portfolio</a>.</p></noscript>
  </section>
