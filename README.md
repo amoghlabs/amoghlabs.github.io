@@ -8,7 +8,7 @@ I’m a computer science student at JSS University, Noida. I build games, AI too
 
 - [Automated irrigation](https://amoghmanitripathi.vercel.app/#irrigation) — Switch between dry and moist soil to see when the Arduino turns the pump on. I built the original system at 14.
 - [Echo VI](https://amoghmanitripathi.vercel.app/#projects) — Open the robot car and try the clap controls. Two claps start the car, three stop it, and an obstacle makes it brake.
-- [Bad Date](https://amoghmanitripathi.vercel.app/#bad-date) — Think of a date between 2000 and 2050 and make the picker guess it. I made the original for IIIT Delhi’s Worst UI Competition. [View the code](https://github.com/amoghlabs/worst-ui-competition).
+- [Bad Date](https://bad-date-plum.vercel.app/) — Can you pick a date and catch the runaway Submit button? I built this for IIIT Delhi’s Worst UI Competition. [Quick preview](https://amoghmanitripathi.vercel.app/#bad-date) · [View the code](https://github.com/amoghlabs/worst-ui-competition)
 
 ## Explore the code
 

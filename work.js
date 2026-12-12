@@ -68,11 +68,12 @@ const projects = [
     summary: 'A date picker with a runaway Submit button.', icon: 'calendar',
     tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Figma Make'],
     detail: [
-      'For IIIT Delhi’s Worst UI Competition, I used Figma Make to turn a simple calendar into a guessing game. Each answer rules out half the remaining dates.',
-      'Then I shuffled the tiles, added fake errors and made the Submit button run away. The date search below lets you try the first part.'
+      'I used Figma Make to turn a date picker into a guessing game. Binary search narrows 18,628 possible dates down to one.',
+      'Found your date? Now type it in Roman numerals, wait out the fake errors and catch the Submit button.'
     ],
     repo: 'worst-ui-competition',
-    live: ['Figma project','https://www.figma.com/make/SqhU6Qg18rtIiukNGjxnki/Worst-UI-Competition?p=f','screen']
+    live: ['Try Live Demo','https://bad-date-plum.vercel.app/','play'],
+    design: ['Figma design','https://www.figma.com/make/SqhU6Qg18rtIiukNGjxnki/Worst-UI-Competition?p=f','screen']
   },
   {
     id: 'voice', title: 'SpeakEasy AI', type: 'software', category: 'Prototype · StarForge Hackathon',
@@ -201,7 +202,7 @@ function runDemo(){
 
 const dateSearchMarkup = `
   <section class="demo date-search" aria-label="Bad Date search demo">
-    <div class="demo-head"><strong>Try the date search</strong><button type="button" id="restart-date">Reset</button></div>
+    <div class="demo-head"><strong>Date search preview</strong><button type="button" id="restart-date">Reset</button></div>
     <p>Think of a date between 2000 and 2050. Is it earlier or later than my guess?</p>
     <div class="date-status" role="status" aria-live="polite" aria-atomic="true">
       <div id="date-step"></div>
@@ -253,9 +254,13 @@ function openProject(id){
   const links=[];
   if(p.live) links.push(outbound(...p.live,true));
   if(p.repo) links.push(outbound('View code','https://github.com/amoghlabs/'+p.repo,'github',!p.live));
+  if(p.design) links.push(outbound(...p.design));
   if(p.post) links.push(outbound('View post','https://www.linkedin.com/feed/update/urn:li:activity:'+p.post+'/','linkedin',!p.repo));
+  const actions='<div class="links">'+links.join('')+'</div>';
+  const tech='<p class="tech">'+p.tools.join(' · ')+'</p>';
+  const content=id==='bad-date' ? actions+dateSearchMarkup+tech : (id==='echo'?demoMarkup:'')+tech+actions;
   element('inside').innerHTML='<div class="details"><div class="meta">'+p.category+'</div><h2 id="detailTitle">'+p.title+'<span class="blue">.</span></h2>'+
-   p.detail.map(v=>'<p>'+v+'</p>').join('')+(id==='echo'?demoMarkup:id==='bad-date'?dateSearchMarkup:'')+'<p class="tech">'+p.tools.join(' · ')+'</p><div class="links">'+links.join('')+'</div></div>';
+   p.detail.map(v=>'<p>'+v+'</p>').join('')+content+'</div>';
   if (id==='echo') runDemo();
   if (id==='bad-date') runDateSearch();
   panel.showModal();
