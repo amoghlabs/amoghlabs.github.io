@@ -76,13 +76,13 @@ h1{font-size:clamp(4rem,7.48vw,6.62rem);font-weight:700;letter-spacing:-.065em;l
 .filters{display:flex;gap:.44rem;flex-wrap:wrap}
 .filters button{line-height:1.2;font-weight:700;padding:.64rem 1.11rem;border-radius:4rem;font-size:.94rem;color:var(--text);border:1px solid #d9dadd;transition:background .15s,border-color .15s,color .15s}
 .filters [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-#irrigation{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:clamp(1.8rem,4.1vw,4.25rem);scroll-margin-top:1.75rem;margin-bottom:2.75rem}
+:is(#irrigation,#bad-date-project){display:grid;grid-template-columns:45% 1fr;align-items:center;gap:clamp(1.8rem,4.1vw,4.25rem);scroll-margin-top:1.75rem;margin-bottom:2.75rem}
 .irrigation-art{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:1.05rem;background:#dfeee9}
-.irrigation-copy{min-width:0;max-width:35rem}
+:is(.irrigation-copy,.date-copy){min-width:0;max-width:35rem}
 .built-at{font:.875rem/1.45 var(--mono);color:var(--blue);letter-spacing:.075em;text-transform:uppercase}
 .built-at span{margin-inline:.22em}
-.irrigation-copy h3{font-size:clamp(1.7rem,2.62vw,2.37rem);margin:.63rem 0 .85rem;text-wrap:pretty}
-.irrigation-copy>p{font-size:clamp(1rem,1.31vw,1.1rem);line-height:1.54;color:var(--text);letter-spacing:-.012em;text-wrap:pretty}
+:is(.irrigation-copy,.date-copy) h3{font-size:clamp(1.7rem,2.62vw,2.37rem);margin:.63rem 0 .85rem;text-wrap:pretty}
+:is(.irrigation-copy,.date-copy)>p{font-size:clamp(1rem,1.31vw,1.1rem);line-height:1.54;color:var(--text);letter-spacing:-.012em;text-wrap:pretty}
 .soil-ui{margin:1.32rem 0 0;padding:0;min-width:0;border:none}
 .soil-ui legend{font-weight:700;font-size:1rem;padding:0;margin-bottom:.6rem}
 .soil-demo,.soil-options,.motor{display:flex;align-items:center}
@@ -104,7 +104,7 @@ h1{font-size:clamp(4rem,7.48vw,6.62rem);font-weight:700;letter-spacing:-.065em;l
 }
 @media(max-width:46rem){
  #irrigation{grid-template-columns:1fr;gap:1.1rem;margin-bottom:2.2rem}
- .irrigation-copy h3{font-size:1.7rem;line-height:1.1;margin:.34rem 0 .65rem}
+ :is(.irrigation-copy,.date-copy) h3{font-size:1.7rem;line-height:1.1;margin:.34rem 0 .65rem}
  .built-at{font-size:.81rem}
  .irrigation-art{border-radius:.95rem}
 }
@@ -312,7 +312,34 @@ output{font-size:1rem;color:#1a359e;display:block;margin-top:.65rem;font-weight:
 }
 
 
-.bad-date .tile{background:#ffebdc;color:#a13b16}
+#bad-date-project{grid-template-columns:1fr 45%}
+.date-art{display:block;grid-column:2;grid-row:1;overflow:hidden;border-radius:1.05rem;aspect-ratio:3/2;background:#ffcfad}
+.date-art svg{display:block;width:100%;height:auto;transition:transform .45s cubic-bezier(.19,.7,.23,1)}
+.date-copy{grid-column:1;grid-row:1}
+.date-copy .meta{font-size:.86rem}
+.date-links{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin-top:1.35rem}
+.date-links .button{padding:.77rem 1.25rem;min-height:3rem;font-size:.98rem}
+@media(hover:hover){
+ .date-art:hover svg{transform:scale(1.025)}
+}
+@media(max-width:64rem){
+ #bad-date-project{grid-template-columns:1fr 43%;gap:1.6rem}
+ .date-links{gap:.55rem;margin-top:1rem}
+ .date-links .button{font-size:.94rem;padding-inline:1rem}
+}
+@media(max-width:46rem){
+ #bad-date-project{grid-template-columns:1fr;gap:1.1rem;margin-bottom:2.2rem}
+ .date-art,.date-copy{grid-column:auto;grid-row:auto}
+ .date-art{border-radius:.95rem}
+ .date-copy .meta{font-size:.8rem}
+ .date-links .button{padding:.7rem .92rem;gap:.4rem}
+}
+@media(max-width:24.5rem){
+ .date-links .button{font-size:.89rem;padding-inline:.7rem}
+}
+@media(max-width:22rem){
+ .date-links .button{width:100%}
+}
 .date-search{background:#fff1e5}
 .date-search .demo-head button{color:#943816}
 .date-status{text-align:center;margin:1rem 0 .85rem;line-height:1.25}
@@ -322,14 +349,6 @@ output{font-size:1rem;color:#1a359e;display:block;margin-top:.65rem;font-weight:
 .date-search .date-actions button{min-height:2.65rem;border-color:#e5c4af;flex:1 1 4.5rem;max-width:9.2rem;padding:.38rem .44rem}
 .date-search .date-actions button:disabled{cursor:default;opacity:.48}
 .date-search #exact-date{color:white;background:#161616;border-color:#161616;white-space:nowrap}
-@media(min-width:68.1rem){
- #other-projects:not(:empty){grid-template-columns:repeat(3,minmax(0,1fr))}
- #other-projects .minor{gap:.9rem}
- #other-projects .tile{height:3.1rem;width:3.1rem}
-}
-@media(min-width:56.01rem) and (max-width:68.1rem){
- .bad-date.minor{grid-column:1/-1}
-}
 @media(max-width:26rem){
  .date-search.demo{padding:.85rem}
  .date-search .date-actions{gap:.28rem}

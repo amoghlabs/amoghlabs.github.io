@@ -65,14 +65,14 @@ const projects = [
   },
   {
     id: 'bad-date', title: 'Bad Date', type: 'software', category: 'Worst UI Competition · IIIT Delhi',
-    summary: 'A date picker with a runaway Submit button.', icon: 'calendar',
+    featured: true,
     tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Figma Make'],
     detail: [
-      'I used Figma Make to turn a date picker into a guessing game. Binary search narrows 18,628 possible dates down to one.',
-      'Found your date? Now type it in Roman numerals, wait out the fake errors and catch the Submit button.'
+      'For IIIT Delhi’s Worst UI Competition, I used Figma Make to turn a date picker into a guessing game. Answer “earlier” or “later” and each guess halves the search range.',
+      'Try the guessing game below. The full demo adds shuffling tiles, Roman numerals and a Submit button that runs away.'
     ],
     repo: 'worst-ui-competition',
-    live: ['Try Live Demo','https://bad-date-plum.vercel.app/','play'],
+    live: ['Try Live Demo',document.getElementById('date-live').href,'play'],
     design: ['Figma design','https://www.figma.com/make/SqhU6Qg18rtIiukNGjxnki/Worst-UI-Competition?p=f','screen']
   },
   {
@@ -99,6 +99,11 @@ const element = id => document.getElementById(id);
 const button = item => '<h3><button type="button" aria-haspopup="dialog" data-id="'+item.id+'">'+item.title+'</button></h3>';
 
 for (const p of projects) {
+  // Featured projects already have a fully usable HTML card without JavaScript.
+  if (p.featured) {
+    $('button[data-id="'+p.id+'"]').hidden=false;
+    continue;
+  }
   const card=document.createElement('article');
   card.className=(p.icon?'minor ':'project ')+p.id;
   card.dataset.type=p.type;
@@ -298,10 +303,19 @@ window.addEventListener('resize',()=>{if(window.innerWidth>736)showMenu(false);r
 refresh();
 
 // A shared Bad Date link opens its demo, including from the PDF.
+function revealDateCard(){
+  const button = document.querySelector('[data-id="bad-date"]');
+  if (button.closest('article').hidden) document.querySelector('[data-cat="all"]').click();
+  return button;
+}
 function openDateLink(){
+  if (location.hash === '#bad-date-project') {
+    const card = revealDateCard().closest('article');
+    card.scrollIntoView({block:'start',behavior:'instant'});
+    return;
+  }
   if (location.hash !== '#bad-date' || panel.open) return;
-  const projectButton = document.querySelector('[data-id="bad-date"]');
-  if (projectButton.closest('article').hidden) document.querySelector('[data-cat="all"]').click();
+  const projectButton = revealDateCard();
   projectButton.focus({preventScroll:true});
   projectButton.closest('article').scrollIntoView({block:'center',behavior:'instant'});
   openProject('bad-date');
