@@ -86,8 +86,7 @@ const projects = [
       'Try the guessing game below. The full demo adds shuffling tiles, Roman numerals and a Submit button that runs away.'
     ],
     repo: 'worst-ui-competition',
-    live: ['Try Live Demo','https://bad-date-plum.vercel.app/','play'],
-    design: ['Figma design','https://www.figma.com/make/SqhU6Qg18rtIiukNGjxnki/Worst-UI-Competition?p=f','screen']
+    live: ['Try Live Demo','https://bad-date-plum.vercel.app/','play']
   }
 ];
 
@@ -260,7 +259,6 @@ function openProject(id){
   const links=[];
   if(p.live) links.push(outbound(...p.live,true));
   if(p.repo) links.push(outbound('View code','https://github.com/amoghlabs/'+p.repo,'github',!p.live));
-  if(p.design) links.push(outbound(...p.design));
   if(p.post) links.push(outbound('View post','https://www.linkedin.com/feed/update/urn:li:activity:'+p.post+'/','linkedin',!p.repo));
   const actions='<div class="links">'+links.join('')+'</div>';
   const tech='<p class="tech">'+p.tools.join(' · ')+'</p>';
